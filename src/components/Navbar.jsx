@@ -26,7 +26,19 @@ function Navbar({ theme, toggleTheme }) {
             </a>
           ))}
         </div>
-        <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
+        <div className="flex items-center gap-3">
+          <a
+            href="https://play.google.com/store/apps/developer?id=Sagar+Soneji"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 shadow-sm transition hover:bg-emerald-100 hover:border-emerald-500/60 dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/50"
+          >
+            <span className="h-2 w-2 rounded-full bg-emerald-500 live-pulse-dot" />
+            <span>Play Store</span>
+            <span className="text-[10px]">↗</span>
+          </a>
+          <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
+        </div>
       </nav>
     </header>
   );

@@ -3,11 +3,25 @@ import SectionTitle from "./SectionTitle";
 function Projects({ projects }) {
   return (
     <section id="projects" className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-      <SectionTitle
-        eyebrow="Projects"
-        title="Selected Work & Production Apps"
-        description="Production Flutter and Android applications published on Google Play with real active users, sub-second latency, and scalable architectures."
-      />
+      <div className="flex flex-wrap items-end justify-between gap-4 mb-2">
+        <SectionTitle
+          eyebrow="Projects"
+          title="Selected Work & Production Apps"
+          description="Production Flutter and Android applications published on Google Play with real active users, sub-second latency, and scalable architectures."
+        />
+        <a
+          href="https://play.google.com/store/apps/developer?id=Sagar+Soneji"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mb-8 inline-flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-50 px-4 py-2 text-xs font-bold text-emerald-700 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-emerald-100 hover:border-emerald-500/60 dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300"
+        >
+          <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3.609 1.814L13.792 12 3.61 22.186a2.43 2.43 0 0 1-.61-1.636V3.45a2.43 2.43 0 0 1 .61-1.636zm11.602 11.602l2.368 2.369-12.012 6.94 9.644-9.309zm0-2.832L5.567 1.275l12.012 6.94-2.368 2.369zm1.419 1.416l3.208 1.854a1.624 1.624 0 0 1 0 2.292l-3.208 1.854-2.148-2.148 2.148-1.852z" />
+          </svg>
+          <span>All Apps on Play Store</span>
+          <span>↗</span>
+        </a>
+      </div>
       <div className="grid gap-6 md:grid-cols-2">
         {projects.map((project) => (
           <article

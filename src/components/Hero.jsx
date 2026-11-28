@@ -17,14 +17,20 @@ function Hero({ profile, onCopyEmail }) {
     <section id="hero" className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-20">
       <div className="grid gap-10 md:grid-cols-[1.35fr_1fr] md:items-center">
         <div className="animate-rise">
-          {/* Live Status Pill */}
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+          {/* Live Status Pill (Interactive link to Play Store publisher) */}
+          <a
+            href={profile.playStore}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-500/60 hover:bg-emerald-500/20 dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300"
+          >
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
             </span>
             <span>4 Shipped Apps on Google Play Store</span>
-          </div>
+            <span className="text-[11px] opacity-70 transition-transform group-hover:translate-x-0.5">↗</span>
+          </a>
 
           {/* Name with Shimmer Sheen */}
           <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-6xl md:leading-[1.1]">
@@ -53,6 +59,18 @@ function Hero({ profile, onCopyEmail }) {
             >
               <span>Explore Projects</span>
               <span className="text-xs">↓</span>
+            </a>
+            <a
+              href={profile.playStore}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:from-emerald-700 hover:to-teal-700 hover:shadow-emerald-glow"
+            >
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3.609 1.814L13.792 12 3.61 22.186a2.43 2.43 0 0 1-.61-1.636V3.45a2.43 2.43 0 0 1 .61-1.636zm11.602 11.602l2.368 2.369-12.012 6.94 9.644-9.309zm0-2.832L5.567 1.275l12.012 6.94-2.368 2.369zm1.419 1.416l3.208 1.854a1.624 1.624 0 0 1 0 2.292l-3.208 1.854-2.148-2.148 2.148-1.852z" />
+              </svg>
+              <span>Google Play Profile</span>
+              <span className="text-xs">↗</span>
             </a>
             <button
               onClick={handleCopy}
