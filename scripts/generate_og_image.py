@@ -73,7 +73,7 @@ if os.path.exists(photo_path):
     bg.paste(avatar, (frame_x + 7, frame_y + 7), mask)
     
     # Status badge over bottom of photo
-    status_w = 276
+    status_w = 294
     status_h = 36
     status_x = frame_x + (frame_w - status_w) // 2
     status_y = frame_y + frame_h - 18
@@ -84,7 +84,7 @@ if os.path.exists(photo_path):
     # Bright green pulse dot
     dot_x, dot_y = status_x + 16, status_y + 13
     draw.ellipse((dot_x, dot_y, dot_x + 10, dot_y + 10), fill=(52, 211, 153))
-    draw.text((status_x + 34, status_y + 9), "4 APPS ON GOOGLE PLAY (300+ DL)", fill=(240, 253, 244), font=font_status)
+    draw.text((status_x + 34, status_y + 9), "6 APPS ON GOOGLE PLAY (370+ DL)", fill=(240, 253, 244), font=font_status)
 
 # 3. Right Side Content
 text_x = 540
@@ -92,24 +92,24 @@ text_x = 540
 # Top Eyebrow Tag
 eyebrow_text = "PORTFOLIO & SHOWCASE"
 ew = draw.textlength(eyebrow_text, font=font_eyebrow)
-draw.rounded_rectangle((text_x, 68, text_x + ew + 28, 98), radius=15, fill=(99, 102, 241, 45), outline=(129, 140, 248, 180), width=1)
-draw.text((text_x + 14, 74), eyebrow_text, fill=(199, 210, 254), font=font_eyebrow)
+draw.rounded_rectangle((text_x, 54, text_x + ew + 28, 84), radius=15, fill=(99, 102, 241, 45), outline=(129, 140, 248, 180), width=1)
+draw.text((text_x + 14, 60), eyebrow_text, fill=(199, 210, 254), font=font_eyebrow)
 
 # Name
-draw.text((text_x, 110), "Sagar Soneji", fill=(255, 255, 255), font=font_name)
+draw.text((text_x, 96), "Sagar Soneji", fill=(255, 255, 255), font=font_name)
 
 # Title
-draw.text((text_x, 178), "Flutter & Android Developer", fill=(56, 189, 248), font=font_title)
+draw.text((text_x, 160), "Flutter & Android Developer", fill=(56, 189, 248), font=font_title)
 
 # Tagline
-draw.text((text_x, 226), "Building production mobile apps with Flutter, native Android,", fill=(226, 232, 240), font=font_sub)
-draw.text((text_x, 252), "Generative AI (FLUX & Try-On), and Gemini AI integration.", fill=(148, 163, 184), font=font_sub)
+draw.text((text_x, 204), "Building production mobile apps & games with Flutter,", fill=(226, 232, 240), font=font_sub)
+draw.text((text_x, 228), "Generative AI (FLUX & Try-On), and Gemini AI integration.", fill=(148, 163, 184), font=font_sub)
 
-# 4 Project Cards in 2x2 Grid
+# 6 Project Cards in 3x2 Grid
 card_w = 295
-card_h = 68
+card_h = 54
 gap_x = 14
-gap_y = 10
+gap_y = 8
 
 cards_data = [
     {
@@ -122,51 +122,65 @@ cards_data = [
     {
         "title": "LinkPulse",
         "badge": "100+ DL",
-        "sub": "Smart Bio Links & Realtime Analytics",
+        "sub": "Smart Bio Links & Analytics",
         "sub_color": (192, 132, 252),
         "col": 1, "row": 0,
     },
     {
-        "title": "LTO Exam Coach",
-        "badge": "50+ DL",
-        "sub": "Driving Exam Prep & Road Signs",
-        "sub_color": (251, 191, 36),
+        "title": "MerchMock Studio",
+        "badge": "100+ DL",
+        "sub": "AI Fashion Models & Try-On",
+        "sub_color": (52, 211, 153),
         "col": 0, "row": 1,
     },
     {
-        "title": "MerchMock Studio",
+        "title": "LTO Exam Coach",
         "badge": "50+ DL",
-        "sub": "AI Fashion Models & Virtual Try-On",
-        "sub_color": (52, 211, 153),
+        "sub": "Driving Exam Prep & Signs",
+        "sub_color": (251, 191, 36),
         "col": 1, "row": 1,
+    },
+    {
+        "title": "Ring Lock Puzzle",
+        "badge": "10+ DL",
+        "sub": "Concentric Ring Math Game",
+        "sub_color": (244, 114, 182),
+        "col": 0, "row": 2,
+    },
+    {
+        "title": "Merge Shot 2048",
+        "badge": "10+ DL",
+        "sub": "120Hz Number Shooter Puzzle",
+        "sub_color": (96, 165, 250),
+        "col": 1, "row": 2,
     },
 ]
 
-base_card_y = 292
+base_card_y = 266
 for card in cards_data:
     cx = text_x + card["col"] * (card_w + gap_x)
     cy = base_card_y + card["row"] * (card_h + gap_y)
     
-    draw.rounded_rectangle((cx, cy, cx + card_w, cy + card_h), radius=12, fill=(30, 41, 59, 210), outline=(71, 85, 105, 210), width=1)
+    draw.rounded_rectangle((cx, cy, cx + card_w, cy + card_h), radius=11, fill=(30, 41, 59, 210), outline=(71, 85, 105, 210), width=1)
     
     # Title
-    draw.text((cx + 12, cy + 10), card["title"], fill=(255, 255, 255), font=font_card_title)
+    draw.text((cx + 12, cy + 7), card["title"], fill=(255, 255, 255), font=font_card_title)
     
     # Badge (Top-Right of card)
     badge_text = card["badge"]
     bw = draw.textlength(badge_text, font=font_badge_play)
     bx = cx + card_w - bw - 22
-    by = cy + 10
+    by = cy + 7
     draw.rounded_rectangle((bx, by, bx + bw + 12, by + 18), radius=5, fill=(15, 23, 42, 255), outline=(16, 185, 129, 220), width=1)
     draw.text((bx + 6, by + 2), badge_text, fill=(52, 211, 153), font=font_badge_play)
     
     # Subtitle / Feature highlight
-    draw.text((cx + 12, cy + 36), card["sub"], fill=card["sub_color"], font=font_card_sub)
+    draw.text((cx + 12, cy + 30), card["sub"], fill=card["sub_color"], font=font_card_sub)
 
 # 4. Tech Stack Badges
 skills_list = ["Flutter", "Dart", "Android", "Gemini AI", "Virtual Try-On", "FLUX.1", "Firebase"]
 pill_x = text_x
-pill_y = 452
+pill_y = 468
 for s in skills_list:
     sw = draw.textlength(s, font=font_pill)
     draw.rounded_rectangle((pill_x, pill_y, pill_x + sw + 18, pill_y + 26), radius=13, fill=(15, 23, 42, 230), outline=(71, 85, 105, 210), width=1)
@@ -174,11 +188,11 @@ for s in skills_list:
     pill_x += int(sw) + 22
 
 # 5. Footer Links
-footer_y = 512
+footer_y = 522
 draw.text((text_x, footer_y), "github.com/sonejisagar    |    linkedin.com/in/sagar-soneji-41b985378", fill=(148, 163, 184), font=font_footer)
 
 # Save high-res assets
 bg_rgb = bg.convert('RGB')
 bg_rgb.save('public/og-image.png', format='PNG', quality=95)
 bg_rgb.save('public/og-image.jpg', format='JPEG', quality=95)
-print("Successfully generated refined public/og-image.png and public/og-image.jpg with 4 apps and 300+ downloads")
+print("Successfully generated refined public/og-image.png and public/og-image.jpg with 6 apps and 370+ downloads")

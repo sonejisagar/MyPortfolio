@@ -28,7 +28,7 @@ function Hero({ profile, onCopyEmail }) {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
             </span>
-            <span>4 Shipped Apps on Google Play Store</span>
+            <span>6 Shipped Apps &amp; Games on Google Play Store</span>
             <span className="text-[11px] opacity-70 transition-transform group-hover:translate-x-0.5">↗</span>
           </a>
 

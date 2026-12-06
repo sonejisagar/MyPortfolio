@@ -6,8 +6,8 @@ function Projects({ projects }) {
       <div className="flex flex-wrap items-end justify-between gap-4 mb-2">
         <SectionTitle
           eyebrow="Projects"
-          title="Selected Work & Production Apps"
-          description="Production Flutter and Android applications published on Google Play with real active users, sub-second latency, and scalable architectures."
+          title="Selected Work, Apps & Games"
+          description="Production Flutter and Android apps and games published on Google Play with real active users, sub-second latency, and scalable architectures."
         />
         <a
           href="https://play.google.com/store/apps/developer?id=Sagar+Soneji"
