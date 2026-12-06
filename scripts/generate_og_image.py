@@ -84,7 +84,7 @@ if os.path.exists(photo_path):
     # Bright green pulse dot
     dot_x, dot_y = status_x + 16, status_y + 13
     draw.ellipse((dot_x, dot_y, dot_x + 10, dot_y + 10), fill=(52, 211, 153))
-    draw.text((status_x + 34, status_y + 9), "6 APPS ON GOOGLE PLAY (370+ DL)", fill=(240, 253, 244), font=font_status)
+    draw.text((status_x + 34, status_y + 9), "6 APPS ON GOOGLE PLAY (410+ DL)", fill=(240, 253, 244), font=font_status)
 
 # 3. Right Side Content
 text_x = 540
@@ -149,7 +149,7 @@ cards_data = [
     },
     {
         "title": "Merge Shot 2048",
-        "badge": "10+ DL",
+        "badge": "50+ DL",
         "sub": "120Hz Number Shooter Puzzle",
         "sub_color": (96, 165, 250),
         "col": 1, "row": 2,

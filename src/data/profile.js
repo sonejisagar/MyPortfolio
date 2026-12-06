@@ -25,7 +25,7 @@ export const overviewStats = [
     accent: "from-blue-500 to-cyan-500",
   },
   {
-    value: "370+",
+    value: "410+",
     label: "Active Downloads",
     sub: "Google Play Store",
     accent: "from-emerald-500 to-teal-500",
@@ -162,8 +162,8 @@ export const projects = [
     title: "Merge Shot: 2048 Number Puzzle",
     tagline: "Fast-Paced 120Hz Number Shooter & Chain-Merge Puzzle Game",
     icon: "/projects/mergeshot.png",
-    downloads: "10+",
-    badge: "10+ Downloads",
+    downloads: "50+",
+    badge: "50+ Downloads",
     playStore: "https://play.google.com/store/apps/details?id=com.sagar.mergeshot.numberpuzzle2048",
     stack: ["Flutter", "Dart", "120Hz Physics", "AudioPlayers", "AdMob", "Offline-First", "Google Play"],
     description:
