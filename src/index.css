@@ -51,11 +51,11 @@ body {
 .shimmer-text {
   background: linear-gradient(
     115deg,
-    #2563eb 0%,
-    #38bdf8 35%,
-    #ffffff 50%,
-    #38bdf8 65%,
-    #2563eb 100%
+    #0f172a 0%,
+    #312e81 30%,
+    #059669 50%,
+    #6d28d9 70%,
+    #0f172a 100%
   );
   background-size: 250% 100%;
   -webkit-background-clip: text;
@@ -66,11 +66,11 @@ body {
 .dark .shimmer-text {
   background: linear-gradient(
     115deg,
-    #60a5fa 0%,
-    #38bdf8 30%,
-    #ffffff 50%,
-    #818cf8 70%,
-    #60a5fa 100%
+    #f8fafc 0%,
+    #a5b4fc 30%,
+    #34d399 50%,
+    #c084fc 70%,
+    #f8fafc 100%
   );
   background-size: 250% 100%;
   -webkit-background-clip: text;
