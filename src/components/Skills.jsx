@@ -6,7 +6,7 @@ function Skills({ skills }) {
       <SectionTitle
         eyebrow="Skills"
         title="Tools and technologies I work with"
-        description="A modern skill set across Flutter, Android, AI integration, backend services, and mobile UX."
+        description="A modern skill set across Flutter, Android, AI integration, cloud backends, app monetization (AdMob & Google Play Billing), and Google/Meta Ads."
       />
       <div className="grid gap-4 sm:grid-cols-2">
         {skills.map((group) => (

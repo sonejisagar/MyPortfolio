@@ -8,7 +8,7 @@ export const profile = {
   github: "https://github.com/sonejisagar",
   playStore: "https://play.google.com/store/apps/developer?id=Sagar+Soneji",
   summary:
-    "MCA graduate and Mobile Developer (Flutter & Android) with 6 live production apps & games on Google Play Store. I specialize in building fast, scalable mobile apps and games with Flutter, native Android, Generative AI (FLUX & Virtual Try-On), and Gemini AI integration.",
+    "MCA graduate and Mobile Developer (Flutter & Android) with 6 live production apps & games on Google Play Store. I specialize in building fast, scalable mobile apps and games with Flutter, native Android, Generative AI, AdMob & Google Play Billing subscriptions, and running Google & Meta Ads growth campaigns.",
   introTerminal: [
     "> role: Flutter & Android Developer",
     "> mindset: Product Engineer & Problem Solver",
@@ -62,8 +62,19 @@ export const skills = [
     items: ["PHP", "HTML", "CSS", "JavaScript", "Unity", "C#"],
   },
   {
+    group: "Monetization, Ads & Growth",
+    items: [
+      "Google Ads (App Campaigns)",
+      "Meta Ads (Facebook & Instagram)",
+      "Google AdMob Integration",
+      "Google Play Billing",
+      "In-App Subscriptions & IAP",
+      "Banner, Interstitial & Rewarded Ads",
+    ],
+  },
+  {
     group: "Tools & Deployment",
-    items: ["Git", "GitHub", "Google Play Console", "AdMob", "VS Code", "Android Studio"],
+    items: ["Git", "GitHub", "GitHub Actions (CI/CD)", "Google Play Console", "Firebase Remote Config", "In-App Updates", "VS Code"],
   },
 ];
 
@@ -75,7 +86,7 @@ export const projects = [
     downloads: "100+",
     badge: "100+ Downloads",
     playStore: "https://play.google.com/store/apps/details?id=com.sagarsoneji.doc2contact",
-    stack: ["Flutter", "Dart", "Gemini AI", "Google Cloud", "AdMob", "Google Play"],
+    stack: ["Flutter", "Dart", "Gemini AI", "Google Cloud", "AdMob", "Play Billing", "Google Play"],
     description:
       "Built and published a production Flutter app on Google Play Store that uses Gemini AI to extract contact details (names & phone numbers) from photos, scanned documents, PDFs, Excel, and Word files — and saves them directly to the phone's contacts with a single tap.",
     highlights: [
@@ -83,7 +94,7 @@ export const projects = [
       "Sub-second AI OCR response times via Cloudflare Workers edge proxy & Gemini 1.5 Flash",
       "Multi-format document intelligence engine supporting PDF, Excel (.xlsx), Word (.docx), and high-res images",
       "Full productivity workflow: 1-Tap phonebook save, duplicate contact detection, and CSV / Excel / PDF exports",
-      "Integrated Google AdMob banner, app open, interstitial, and rewarded video ads with scan bonuses",
+      "Integrated Google AdMob (banner, app open, interstitial, rewarded) & Google Play Billing Pro subscriptions",
     ],
   },
   {
@@ -129,7 +140,7 @@ export const projects = [
     downloads: "100+",
     badge: "100+ Downloads",
     playStore: "https://play.google.com/store/apps/details?id=com.merchmock.tshirt.design.studio&pcampaignid=web_share",
-    stack: ["Flutter", "Dart", "fal.ai (FLUX.1)", "Virtual Try-On (VTON)", "Gemini AI", "Google Play"],
+    stack: ["Flutter", "Dart", "fal.ai (FLUX.1)", "Virtual Try-On (VTON)", "Gemini AI", "AdMob", "Play Billing"],
     description:
       "Built and published a professional apparel mockup studio on Google Play Store. Features photorealistic AI fashion models, seamless virtual try-on technology that drapes custom garments on user photos, realistic fabric texture simulation, and 2000×2000 HD studio exports.",
     highlights: [
@@ -137,7 +148,7 @@ export const projects = [
       "Photorealistic AI Fashion Models: Generates male & female models in studio, street, and cyberpunk vibes via FLUX.1 neural image synthesis",
       "AI Virtual Try-On (VTON): Real-time neural try-on engine draping user-designed garments onto custom uploaded photos and selfies",
       "Realistic Fabric Engine: Advanced shadow-map blending, natural fabric drape, folds, and dual-layer logo/text positioning with Google Fonts",
-      "Complete Merch Suite: 2000×2000 ultra-HD PNG exports, hex color matching, Gemini AI slogan generator, and AdMob integration",
+      "Monetization & Merch Suite: 2000×2000 HD PNG exports, Gemini AI slogans, AdMob & Google Play Billing subscriptions",
     ],
   },
   {
@@ -147,7 +158,7 @@ export const projects = [
     downloads: "10+",
     badge: "10+ Downloads",
     playStore: "https://play.google.com/store/apps/details?id=com.sagardev.ringlock.puzzle",
-    stack: ["Flutter", "Dart", "CustomPainter", "AudioPlayers", "AdMob", "Offline-First", "Google Play"],
+    stack: ["Flutter", "Dart", "CustomPainter", "AudioPlayers", "AdMob", "Play Billing", "Offline-First"],
     description:
       "Built and published an offline-first tactile brain game on Google Play Store where sharp timing meets mental math. Watch concentric number rings rotate around a central dial and lock numbers under the marker across 100 handcrafted levels and daily challenges.",
     highlights: [
@@ -155,7 +166,7 @@ export const projects = [
       "Dual Goal Modes (Match & Sum) across 3 to 5 concentric rotating rings with decoy, accelerating & reversing modifiers",
       "100 Handcrafted Levels across 4 evolving visual eras with 3-star speed and accuracy scoring",
       "Daily Escalating Puzzles & 7-Day Streak System with weekly missions, streak freezes & synthesized mechanical SFX",
-      "High-FPS CustomPainter ring rendering with cached board layers, magnetic tap precision & AdMob integration",
+      "High-FPS CustomPainter rendering, magnetic tap precision, AdMob integration & Google Play Billing support",
     ],
   },
   {
@@ -165,7 +176,7 @@ export const projects = [
     downloads: "50+",
     badge: "50+ Downloads",
     playStore: "https://play.google.com/store/apps/details?id=com.sagar.mergeshot.numberpuzzle2048",
-    stack: ["Flutter", "Dart", "120Hz Physics", "AudioPlayers", "AdMob", "Offline-First", "Google Play"],
+    stack: ["Flutter", "Dart", "120Hz Physics", "AudioPlayers", "AdMob", "Play Billing", "Offline-First"],
     description:
       "Built and published a fast-paced 2048 number-shooting and merging puzzle game on Google Play Store with ultra-smooth 120Hz physics and explosive chain-reaction combos. Features 4 game modes, tactical power-ups, dual visual themes, and offline play.",
     highlights: [
@@ -173,7 +184,7 @@ export const projects = [
       "4 Game Modes: Classic Endless, Level Progression (50+ stages), Chaos Hard Mode & seeded Daily Challenges",
       "Cascading Chain-Combo Engine with lane modifiers (2x score multipliers, coin bonuses) and special tiles",
       "Tactical Power-Ups (Hammer, Swap, Bomb) paired with Dark Slate and Minimalist Paper themes",
-      "Integrated Google AdMob rewarded boosts, crisp sound effects, haptic feedback & mission progression",
+      "Integrated Google AdMob rewarded boosts, Google Play Billing (IAP & ad-free support), crisp SFX & missions",
     ],
   },
   {
