@@ -35,8 +35,11 @@ function Projects({ projects }) {
                   <img
                     src={project.icon}
                     alt={`${project.title} icon`}
+                    width="56"
+                    height="56"
                     className="h-14 w-14 shrink-0 rounded-2xl border border-slate-200/80 object-cover shadow-sm transition-transform duration-300 group-hover:scale-105 dark:border-slate-700/80"
                     loading="lazy"
+                    decoding="async"
                   />
                 )}
                 <div className="flex-1 min-w-0">
@@ -52,12 +55,28 @@ function Projects({ projects }) {
                       )}
                     </div>
 
-                    {/* Downloads Badge */}
-                    {project.downloads && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 shadow-sm dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300 shrink-0">
-                        <span className="h-2 w-2 rounded-full bg-emerald-500 live-pulse-dot" />
-                        <span>{project.downloads} Downloads</span>
-                      </span>
+                    {/* Downloads & Rating Badges */}
+                    {(project.downloads || project.rating) && (
+                      <div className="flex shrink-0 flex-col items-end gap-1.5">
+                        {project.downloads && (
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 shadow-sm dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-emerald-300">
+                            <span className="h-2 w-2 rounded-full bg-emerald-500 live-pulse-dot" />
+                            <span>{project.downloads} Downloads</span>
+                          </span>
+                        )}
+                        {project.rating && (
+                          <span
+                            className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700 shadow-sm dark:border-amber-400/30 dark:bg-amber-950/50 dark:text-amber-300"
+                            title={`Rated ${project.rating} out of 5 on Google Play`}
+                          >
+                            <span aria-hidden="true">★</span>
+                            <span>{project.rating}</span>
+                            {project.reviews && (
+                              <span className="font-medium opacity-75">({project.reviews} reviews)</span>
+                            )}
+                          </span>
+                        )}
+                      </div>
                     )}
                   </div>
                 </div>

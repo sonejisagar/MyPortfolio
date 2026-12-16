@@ -26,6 +26,11 @@ draw.rounded_rectangle((18, 18, W - 18, H - 18), radius=28, outline=(51, 65, 85,
 font_path_bold = 'C:/Windows/Fonts/segoeuib.ttf'
 font_path_regular = 'C:/Windows/Fonts/segoeui.ttf'
 font_path_semibold = 'C:/Windows/Fonts/segoeuisb.ttf'
+if not os.path.exists(font_path_bold):
+    # Non-Windows fallback: Inter (the site's own font)
+    font_path_bold = '/usr/share/fonts/opentype/inter/Inter-Bold.otf'
+    font_path_regular = '/usr/share/fonts/opentype/inter/Inter-Regular.otf'
+    font_path_semibold = '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf'
 if not os.path.exists(font_path_semibold):
     font_path_semibold = font_path_bold
 
@@ -84,7 +89,7 @@ if os.path.exists(photo_path):
     # Bright green pulse dot
     dot_x, dot_y = status_x + 16, status_y + 13
     draw.ellipse((dot_x, dot_y, dot_x + 10, dot_y + 10), fill=(52, 211, 153))
-    draw.text((status_x + 34, status_y + 9), "6 APPS ON GOOGLE PLAY (410+ DL)", fill=(240, 253, 244), font=font_status)
+    draw.text((status_x + 34, status_y + 9), "6 APPS ON GOOGLE PLAY (460+ DL)", fill=(240, 253, 244), font=font_status)
 
 # 3. Right Side Content
 text_x = 540
@@ -149,7 +154,7 @@ cards_data = [
     },
     {
         "title": "Merge Shot 2048",
-        "badge": "50+ DL",
+        "badge": "100+ DL",
         "sub": "120Hz Number Shooter Puzzle",
         "sub_color": (96, 165, 250),
         "col": 1, "row": 2,
@@ -194,5 +199,4 @@ draw.text((text_x, footer_y), "github.com/sonejisagar    |    linkedin.com/in/sa
 # Save high-res assets
 bg_rgb = bg.convert('RGB')
 bg_rgb.save('public/og-image.png', format='PNG', quality=95)
-bg_rgb.save('public/og-image.jpg', format='JPEG', quality=95)
-print("Successfully generated refined public/og-image.png and public/og-image.jpg with 6 apps and 370+ downloads")
+print("Successfully generated refined public/og-image.png with 6 apps and 460+ downloads")

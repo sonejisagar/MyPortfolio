@@ -17,33 +17,6 @@ export const profile = {
   ],
 };
 
-export const overviewStats = [
-  {
-    value: "6",
-    label: "Apps & Games",
-    sub: "Live on Play Store",
-    accent: "from-blue-500 to-cyan-500",
-  },
-  {
-    value: "410+",
-    label: "Active Downloads",
-    sub: "Google Play Store",
-    accent: "from-emerald-500 to-teal-500",
-  },
-  {
-    value: "10+",
-    label: "Core Technologies",
-    sub: "Flutter, AI & Cloud",
-    accent: "from-purple-500 to-indigo-500",
-  },
-  {
-    value: "99.9%",
-    label: "Crash-Free Rate",
-    sub: "Production Architecture",
-    accent: "from-amber-500 to-orange-500",
-  },
-];
-
 export const skills = [
   {
     group: "Mobile Development",
@@ -82,9 +55,11 @@ export const projects = [
   {
     title: "Doc2Contact: Contact Scanner",
     tagline: "Instant Document OCR & Phonebook Synchronization",
-    icon: "/projects/doc2contact.png",
+    icon: "/projects/doc2contact.webp",
     downloads: "100+",
     badge: "100+ Downloads",
+    rating: "4.8",
+    reviews: 23,
     playStore: "https://play.google.com/store/apps/details?id=com.sagarsoneji.doc2contact",
     stack: ["Flutter", "Dart", "Gemini AI", "Google Cloud", "AdMob", "Play Billing", "Google Play"],
     description:
@@ -100,10 +75,12 @@ export const projects = [
   {
     title: "LinkPulse - Smart Links & Bio Pages",
     tagline: "Creator Bio Pages, Smart Short Links & 4K QR Studio",
-    icon: "/projects/linkpulse.png",
+    icon: "/projects/linkpulse.webp",
     downloads: "100+",
     badge: "100+ Downloads",
-    playStore: "https://play.google.com/store/apps/details?id=com.sagarsoneji.linkpulse&pcampaignid=web_share",
+    rating: "5.0",
+    reviews: 13,
+    playStore: "https://play.google.com/store/apps/details?id=com.sagarsoneji.linkpulse",
     stack: ["Flutter", "Dart", "Firebase", "Cloudflare Workers", "Google Play"],
     description:
       "Built and published a production Flutter app on Google Play Store featuring creator Link-in-Bio profiles, smart URL shortening with custom aliases, high-resolution QR code studio, and real-time click analytics — completely 100% ad-free with a modern Electric Violet aesthetic.",
@@ -116,9 +93,9 @@ export const projects = [
     ],
   },
   {
-    title: "LTO Exam Coach – Philippines",
+    title: "LTO Exam Reviewer 2026 Tagalog",
     tagline: "Offline Driving Exam Reviewer, Timed Mock Tests & Road Signs",
-    icon: "/projects/ltoexamcoach.png",
+    icon: "/projects/ltoexamcoach.webp",
     downloads: "50+",
     badge: "50+ Downloads",
     playStore: "https://play.google.com/store/apps/details?id=com.ltoexamcoach.philippines",
@@ -136,10 +113,12 @@ export const projects = [
   {
     title: "MerchMock - T-Shirt & Apparel Design Studio",
     tagline: "AI Fashion Models, Virtual Try-On & Realistic Apparel Mockups",
-    icon: "/projects/merchmock.png",
+    icon: "/projects/merchmock.webp",
     downloads: "100+",
     badge: "100+ Downloads",
-    playStore: "https://play.google.com/store/apps/details?id=com.merchmock.tshirt.design.studio&pcampaignid=web_share",
+    rating: "4.6",
+    reviews: 14,
+    playStore: "https://play.google.com/store/apps/details?id=com.merchmock.tshirt.design.studio",
     stack: ["Flutter", "Dart", "fal.ai (FLUX.1)", "Virtual Try-On (VTON)", "Gemini AI", "AdMob", "Play Billing"],
     description:
       "Built and published a professional apparel mockup studio on Google Play Store. Features photorealistic AI fashion models, seamless virtual try-on technology that drapes custom garments on user photos, realistic fabric texture simulation, and 2000×2000 HD studio exports.",
@@ -154,7 +133,7 @@ export const projects = [
   {
     title: "Ring Lock: Number Puzzle",
     tagline: "Tactile Concentric Ring Timing & Mental Math Puzzle Game",
-    icon: "/projects/ringlock.png",
+    icon: "/projects/ringlock.webp",
     downloads: "10+",
     badge: "10+ Downloads",
     playStore: "https://play.google.com/store/apps/details?id=com.sagardev.ringlock.puzzle",
@@ -172,9 +151,9 @@ export const projects = [
   {
     title: "Merge Shot: 2048 Number Puzzle",
     tagline: "Fast-Paced 120Hz Number Shooter & Chain-Merge Puzzle Game",
-    icon: "/projects/mergeshot.png",
-    downloads: "50+",
-    badge: "50+ Downloads",
+    icon: "/projects/mergeshot.webp",
+    downloads: "100+",
+    badge: "100+ Downloads",
     playStore: "https://play.google.com/store/apps/details?id=com.sagar.mergeshot.numberpuzzle2048",
     stack: ["Flutter", "Dart", "120Hz Physics", "AudioPlayers", "AdMob", "Play Billing", "Offline-First"],
     description:
@@ -243,4 +222,39 @@ export const experience = [
 export const education = [
   "MCA - Sardar Patel University (2024 - 2026)",
   "BCA - MKBU University (2021 - 2024)",
+];
+
+// Derived from the projects above, so the hero stats stay in sync with the app cards.
+const liveApps = projects.filter((project) => project.playStore);
+
+export const playStoreStats = {
+  apps: liveApps.length,
+  downloads: `${liveApps.reduce((sum, app) => sum + (parseInt(app.downloads, 10) || 0), 0)}+`,
+};
+
+export const overviewStats = [
+  {
+    value: String(playStoreStats.apps),
+    label: "Apps & Games",
+    sub: "Live on Play Store",
+    accent: "from-blue-500 to-cyan-500",
+  },
+  {
+    value: playStoreStats.downloads,
+    label: "Active Downloads",
+    sub: "Google Play Store",
+    accent: "from-emerald-500 to-teal-500",
+  },
+  {
+    value: "10+",
+    label: "Core Technologies",
+    sub: "Flutter, AI & Cloud",
+    accent: "from-purple-500 to-indigo-500",
+  },
+  {
+    value: "99.9%",
+    label: "Crash-Free Rate",
+    sub: "Production Architecture",
+    accent: "from-amber-500 to-orange-500",
+  },
 ];

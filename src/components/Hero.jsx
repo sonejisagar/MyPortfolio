@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { overviewStats } from "../data/profile";
+import { overviewStats, playStoreStats } from "../data/profile";
 
 function Hero({ profile, onCopyEmail }) {
   const [copied, setCopied] = useState(false);
@@ -28,7 +28,7 @@ function Hero({ profile, onCopyEmail }) {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
             </span>
-            <span>6 Shipped Apps &amp; Games on Google Play Store</span>
+            <span>{playStoreStats.apps} Shipped Apps &amp; Games on Google Play Store</span>
             <span className="text-[11px] opacity-70 transition-transform group-hover:translate-x-0.5">↗</span>
           </a>
 
@@ -114,15 +114,22 @@ function Hero({ profile, onCopyEmail }) {
         <div className="animate-rise relative rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-800">
 
           <div className="rounded-xl bg-gradient-to-br from-brand-500/40 via-sky-400/20 to-indigo-500/40 p-[2px]">
-            <img
-              src="/profile.jpg"
-              alt="Portrait of Sagar Soneji"
-              className="h-80 w-full rounded-xl bg-slate-100 object-cover object-[center_24%] shadow-md sm:h-96 dark:bg-slate-900"
-              loading="eager"
-              onError={(event) => {
-                event.currentTarget.src = "/profile-placeholder.svg";
-              }}
-            />
+            <picture>
+              <source srcSet="/profile.webp" type="image/webp" />
+              <img
+                src="/profile.jpg"
+                alt="Portrait of Sagar Soneji"
+                width="600"
+                height="800"
+                className="h-80 w-full rounded-xl bg-slate-100 object-cover object-[center_24%] shadow-md sm:h-96 dark:bg-slate-900"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+                onError={(event) => {
+                  event.currentTarget.src = "/profile-placeholder.svg";
+                }}
+              />
+            </picture>
           </div>
 
           {/* Interactive Terminal with Blinking Cursor */}
