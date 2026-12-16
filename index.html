@@ -20,6 +20,17 @@
     />
     <meta name="author" content="Sagar Soneji" />
     <meta name="theme-color" content="#f8fafc" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Apply the saved (or system) theme before first paint to avoid a light flash -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("portfolio-theme");
+          if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          if (t === "dark") document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
     <link rel="canonical" href="https://sagarsoneji.vercel.app/" />
 
     <!-- Open Graph / WhatsApp / LinkedIn / Facebook -->

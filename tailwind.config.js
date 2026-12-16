@@ -1,3 +1,5 @@
+import colors from "tailwindcss/colors";
+
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: "class",
@@ -8,13 +10,9 @@ export default {
         sans: ["Inter", "Segoe UI", "system-ui", "sans-serif"],
       },
       colors: {
-        brand: {
-          50: "#eff6ff",
-          100: "#dbeafe",
-          500: "#3b82f6",
-          600: "#2563eb",
-          700: "#1d4ed8",
-        },
+        // Full scale: components use brand-200/300/400 for dark mode text,
+        // which silently fell back to brand-600 (low contrast) when missing.
+        brand: colors.blue,
       },
       boxShadow: {
         glow: "0 10px 30px -10px rgba(59,130,246,0.35)",

@@ -20,7 +20,7 @@ function Navbar({ theme, toggleTheme }) {
             <a
               key={item.href}
               href={item.href}
-              className="text-sm text-slate-600 transition hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-100"
+              className="text-sm text-slate-600 transition hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-300"
             >
               {item.label}
             </a>
@@ -40,6 +40,18 @@ function Navbar({ theme, toggleTheme }) {
           <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
         </div>
       </nav>
+      {/* Mobile section links (desktop links are hidden below md) */}
+      <div className="no-scrollbar flex gap-5 overflow-x-auto border-t border-slate-200/70 px-4 py-2 md:hidden dark:border-slate-700/70">
+        {navItems.map((item) => (
+          <a
+            key={item.href}
+            href={item.href}
+            className="shrink-0 text-xs font-medium text-slate-600 transition hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-300"
+          >
+            {item.label}
+          </a>
+        ))}
+      </div>
     </header>
   );
 }

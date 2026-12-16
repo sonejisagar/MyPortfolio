@@ -9,6 +9,8 @@ export const profile = {
   playStore: "https://play.google.com/store/apps/developer?id=Sagar+Soneji",
   summary:
     "MCA graduate and Mobile Developer (Flutter & Android) with 6 live production apps & games on Google Play Store. I specialize in building fast, scalable mobile apps and games with Flutter, native Android, Generative AI, AdMob & Google Play Billing subscriptions, and running Google & Meta Ads growth campaigns.",
+  about:
+    "I take apps from idea to Play Store on my own: product design, Flutter and native Android code, AI features with Gemini and FLUX, backends on Firebase and Cloudflare Workers, and the monetization and ad campaigns that follow launch. I care about apps that open fast, stay crash-free, and are easy to use.",
   introTerminal: [
     "> role: Flutter & Android Developer",
     "> mindset: Product Engineer & Problem Solver",

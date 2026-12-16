@@ -11,7 +11,9 @@ import { education, experience, profile, projects, skills } from "./data/profile
 const THEME_KEY = "portfolio-theme";
 
 function App() {
-  const [theme, setTheme] = useState(() => localStorage.getItem(THEME_KEY) || "light");
+  const [theme, setTheme] = useState(() =>
+    document.documentElement.classList.contains("dark") ? "dark" : "light"
+  );
   const [toastMessage, setToastMessage] = useState(null);
   const spotlightRef = useRef(null);
   const progressBarRef = useRef(null);
@@ -20,14 +22,19 @@ function App() {
   // Theme management
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
-    localStorage.setItem(THEME_KEY, theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
       metaTheme.setAttribute("content", theme === "dark" ? "#0f172a" : "#f8fafc");
     }
   }, [theme]);
 
-  const toggleTheme = () => setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  const toggleTheme = () =>
+    setTheme((prev) => {
+      const next = prev === "dark" ? "light" : "dark";
+      // Only remember an explicit choice; otherwise keep following the system theme.
+      localStorage.setItem(THEME_KEY, next);
+      return next;
+    });
 
   // Interactive Cursor Spotlight Follower
   useEffect(() => {
@@ -90,10 +97,10 @@ function App() {
   return (
     <div className="relative min-h-screen bg-slate-50 text-slate-900 transition-colors duration-300 dark:bg-slate-900 dark:text-slate-100">
       {/* Top Scroll Progress Bar */}
-      <div id="scroll-progress" ref={progressBarRef} />
+      <div id="scroll-progress" ref={progressBarRef} aria-hidden="true" />
 
       {/* Ambient Cursor Spotlight Glow */}
-      <div className="cursor-spotlight" ref={spotlightRef} />
+      <div className="cursor-spotlight" aria-hidden="true" ref={spotlightRef} />
 
       {/* Main Navigation */}
       <Navbar theme={theme} toggleTheme={toggleTheme} />
@@ -131,7 +138,7 @@ function App() {
               href="https://play.google.com/store/apps/developer?id=Sagar+Soneji"
               target="_blank"
               rel="noreferrer"
-              className="text-emerald-500 hover:text-emerald-400 font-semibold"
+              className="font-semibold text-emerald-700 hover:text-emerald-600 dark:text-emerald-400 dark:hover:text-emerald-300"
             >
               Google Play
             </a>

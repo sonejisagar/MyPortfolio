@@ -8,7 +8,7 @@ function About({ profile, education }) {
         <article className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-800">
           <h3 className="mb-3 text-lg font-semibold text-slate-900 dark:text-white">Profile</h3>
           <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            {profile.summary} I focus on creating mobile apps that are fast, reliable, and easy to use.
+            {profile.about}
           </p>
         </article>
         <article className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-800">
