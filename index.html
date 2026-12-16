@@ -12,7 +12,7 @@
     />
     <meta
       name="description"
-      content="Sagar Soneji — Flutter & Android Developer with 6 production apps & games published on Google Play. Specializing in Flutter, Dart, Gemini AI integration, Virtual Try-On, and Firebase."
+      content="Sagar Soneji — Flutter & Android Developer with 6 apps & games live on Google Play (460+ downloads). Specializing in Flutter, Dart, Gemini AI integration, Virtual Try-On, and Firebase."
     />
     <meta
       name="keywords"
@@ -20,6 +20,17 @@
     />
     <meta name="author" content="Sagar Soneji" />
     <meta name="theme-color" content="#f8fafc" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Apply the saved (or system) theme before first paint to avoid a light flash -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("portfolio-theme");
+          if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          if (t === "dark") document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
     <link rel="canonical" href="https://sagarsoneji.vercel.app/" />
 
     <!-- Open Graph / WhatsApp / LinkedIn / Facebook -->
@@ -28,7 +39,7 @@
     <meta property="og:title" content="Sagar Soneji | Flutter & Android Developer" />
     <meta
       property="og:description"
-      content="Sagar Soneji — Flutter & Android Developer with 6 production apps & games published on Google Play. Specializing in Flutter, Dart, Gemini AI integration, Virtual Try-On, and Firebase."
+      content="Sagar Soneji — Flutter & Android Developer with 6 apps & games live on Google Play (460+ downloads). Specializing in Flutter, Dart, Gemini AI integration, Virtual Try-On, and Firebase."
     />
     <meta property="og:image" content="https://sagarsoneji.vercel.app/og-image.png" />
     <meta property="og:image:secure_url" content="https://sagarsoneji.vercel.app/og-image.png" />
@@ -43,15 +54,199 @@
     <meta name="twitter:title" content="Sagar Soneji | Flutter & Android Developer" />
     <meta
       name="twitter:description"
-      content="Sagar Soneji — Flutter & Android Developer with 6 production apps & games published on Google Play. Specializing in Flutter, Dart, Gemini AI integration, Virtual Try-On, and Firebase."
+      content="Sagar Soneji — Flutter & Android Developer with 6 apps & games live on Google Play (460+ downloads). Specializing in Flutter, Dart, Gemini AI integration, Virtual Try-On, and Firebase."
     />
     <meta name="twitter:image" content="https://sagarsoneji.vercel.app/og-image.png" />
     <meta name="twitter:image:alt" content="Sagar Soneji - Flutter & Android Developer Portfolio" />
 
-    <link rel="icon" type="image/jpeg" href="/profile.jpg" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Fonts: preconnect + one variable Inter file (was a render-blocking CSS @import) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap"
+    />
+
+    <!-- Hero portrait is the LCP image: start fetching it before JS runs -->
+    <link rel="preload" as="image" href="/profile.webp" type="image/webp" fetchpriority="high" />
+
+    <!-- Structured data for Google: person + published apps -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://sagarsoneji.vercel.app/#website",
+            "url": "https://sagarsoneji.vercel.app/",
+            "name": "Sagar Soneji | Flutter & Android Developer",
+            "author": {
+              "@id": "https://sagarsoneji.vercel.app/#person"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://sagarsoneji.vercel.app/#person",
+            "name": "Sagar Soneji",
+            "url": "https://sagarsoneji.vercel.app/",
+            "image": "https://sagarsoneji.vercel.app/profile.jpg",
+            "jobTitle": "Flutter & Android Developer",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Bhavnagar",
+              "addressRegion": "Gujarat",
+              "addressCountry": "IN"
+            },
+            "alumniOf": [
+              {
+                "@type": "CollegeOrUniversity",
+                "name": "Sardar Patel University"
+              }
+            ],
+            "knowsAbout": [
+              "Flutter",
+              "Dart",
+              "Android",
+              "Gemini AI",
+              "Firebase",
+              "Google AdMob",
+              "Google Play Billing"
+            ],
+            "sameAs": [
+              "https://github.com/sonejisagar",
+              "https://www.linkedin.com/in/sagar-soneji-41b985378",
+              "https://play.google.com/store/apps/developer?id=Sagar+Soneji"
+            ]
+          },
+          {
+            "@type": "MobileApplication",
+            "name": "Doc2Contact: Contact Scanner",
+            "operatingSystem": "Android",
+            "applicationCategory": "BusinessApplication",
+            "url": "https://play.google.com/store/apps/details?id=com.sagarsoneji.doc2contact",
+            "author": {
+              "@id": "https://sagarsoneji.vercel.app/#person"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "4.8",
+              "ratingCount": 23,
+              "bestRating": "5"
+            }
+          },
+          {
+            "@type": "MobileApplication",
+            "name": "LinkPulse: URL Shortener & Bio",
+            "operatingSystem": "Android",
+            "applicationCategory": "UtilitiesApplication",
+            "url": "https://play.google.com/store/apps/details?id=com.sagarsoneji.linkpulse",
+            "author": {
+              "@id": "https://sagarsoneji.vercel.app/#person"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "5.0",
+              "ratingCount": 13,
+              "bestRating": "5"
+            }
+          },
+          {
+            "@type": "MobileApplication",
+            "name": "MerchMock: T-Shirt Design",
+            "operatingSystem": "Android",
+            "applicationCategory": "DesignApplication",
+            "url": "https://play.google.com/store/apps/details?id=com.merchmock.tshirt.design.studio",
+            "author": {
+              "@id": "https://sagarsoneji.vercel.app/#person"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "4.6",
+              "ratingCount": 14,
+              "bestRating": "5"
+            }
+          },
+          {
+            "@type": "MobileApplication",
+            "name": "LTO Exam Reviewer 2026 Tagalog",
+            "operatingSystem": "Android",
+            "applicationCategory": "EducationalApplication",
+            "url": "https://play.google.com/store/apps/details?id=com.ltoexamcoach.philippines",
+            "author": {
+              "@id": "https://sagarsoneji.vercel.app/#person"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "MobileApplication",
+            "name": "Ring Lock: Number Puzzle",
+            "operatingSystem": "Android",
+            "applicationCategory": "GameApplication",
+            "url": "https://play.google.com/store/apps/details?id=com.sagardev.ringlock.puzzle",
+            "author": {
+              "@id": "https://sagarsoneji.vercel.app/#person"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "MobileApplication",
+            "name": "Merge Shot: 2048 Number Puzzle",
+            "operatingSystem": "Android",
+            "applicationCategory": "GameApplication",
+            "url": "https://play.google.com/store/apps/details?id=com.sagar.mergeshot.numberpuzzle2048",
+            "author": {
+              "@id": "https://sagarsoneji.vercel.app/#person"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="font-family: system-ui, sans-serif; max-width: 640px; margin: 3rem auto; padding: 0 1rem">
+        <h1>Sagar Soneji — Flutter &amp; Android Developer</h1>
+        <p>Flutter &amp; Android developer with 6 apps and games live on Google Play: Doc2Contact, LinkPulse, MerchMock, LTO Exam Reviewer, Ring Lock and Merge Shot.</p>
+        <p>
+          <a href="https://play.google.com/store/apps/developer?id=Sagar+Soneji">Google Play</a> ·
+          <a href="https://github.com/sonejisagar">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/sagar-soneji-41b985378">LinkedIn</a>
+        </p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

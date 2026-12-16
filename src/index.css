@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -116,4 +114,53 @@ body {
 
 .live-pulse-dot {
   animation: livePulse 2s infinite;
+}
+
+/* Hide horizontal scrollbar on the mobile nav strip */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+/* Section anchors land below the sticky header */
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+/* The cursor glow only makes sense with a mouse */
+@media (hover: none) {
+  .cursor-spotlight {
+    display: none;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal-init {
+    opacity: 1;
+    transform: none;
+  }
+  .cursor-spotlight {
+    display: none;
+  }
 }
